@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ship Systems</title>
+<meta name="description" content="Ship systems terminals for a fantasy sci-fi tabletop campaign: a home screen with ship status, fuel and journey log, an interactive 3D navigation star map with Fibonacci-spiral flight paths, and a searchable ship library. Green-on-black computer style.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============ HTML: Home (#hm), Nav Computer (#app), Library (#libApp) ============ -->
+<div id="hm">
+<canvas id="hc"></canvas>
+<div id="hHail">HAIL THE HEGEMONY</div>
+<div id="hHud">
+<div id="hTop"><b id="hShip"></b><span id="hState"></span><span id="hClock"></span></div>
+<div id="hL" class="col"><div class="pn click" data-open="status"><h2>SHIP STATUS <small>VIEW ›</small></h2><div id="hSys"></div></div><div class="pn click" data-open="fuel"><h2>FUEL <small>VIEW ›</small></h2><div id="hFuel"></div></div></div>
+<div id="hR" class="col"><div class="pn"><h2>COURSE</h2><div id="hCourse"></div></div><div class="pn"><h2>ALERTS</h2><div id="hAlert"></div></div><div class="pn click" data-open="log"><h2>JOURNEY LOG <small>OPEN ›</small></h2><div id="hLog"></div></div></div>
+<div id="hBtn">
+<div class="grp"><span>NAVIGATION</span><a class="btn" href="#" data-nav="">NAV COMPUTER</a><a class="btn" href="#" data-open="recs">DESTINATION RECORD</a></div>
+<div class="grp"><span>ARCHIVE</span><a class="btn" href="#" data-lib="_home">SHIP LIBRARY</a></div>
+<div class="grp g2"><span>SHIP</span><a class="btn" href="#" data-open="status">SHIP STATUS</a><a class="btn" href="#" data-open="fuel">FUEL</a><a class="btn" href="#" data-open="log">JOURNEY LOG</a><a class="btn off" href="#" title="Offline">CREW</a></div>
+</div>
+</div>
+<div id="hZoom"><button data-z="in" title="Zoom in">+</button><button data-z="out" title="Zoom out">−</button><button data-z="fit" title="Fit course">FIT</button><span id="hZl">1.0×</span></div>
+<div id="hOv" hidden><div id="hOvBar"><b id="hOvT"></b><button id="hOvBack">‹ CLOSE</button></div><div id="hOvB"></div></div>
+</div>
+
+
+<div id="app" hidden>
+<canvas id="c"></canvas>
+<div id="side"><h1>NAV COMPUTER</h1><div class="xl"><a href="#" data-home>‹ HOME</a><a href="#" data-lib="_home" id="toLib">LIBRARY ›</a></div><input id="q" placeholder="search..."><div id="list"></div></div>
+<div id="right"><div id="infoBox"><button class="mn" title="Minimise"></button><div id="info">Left-click a planet or object to lock navigation target.<br><br><b>LOG:</b> Earth is destroyed. All survivors were transferred to Arcker.</div></div>
+<div id="nav"><button class="mn" title="Minimise"></button><h2>NAVIGATION <button id="nClose" title="Clear route">✕</button></h2>
+<label>STARTING LOCATION</label><input id="nFrom" list="names" placeholder="enter planet or object, or click one" autocomplete="off">
+<label>DESTINATION</label><input id="nTo" list="names" placeholder="enter planet or object name" autocomplete="off">
+<div id="nMsg"></div>
+<label>DIRECT DISTANCE</label><div class="v" id="nDist">—</div>
+<label>SPIRAL PATH LENGTH</label><div class="v" id="nPath">—</div>
+<label>PASSES THROUGH</label><div class="v" id="nHits">—</div>
+<label>ESTIMATED TIME</label><div class="v" id="nEta">—</div>
+<button id="nSet" disabled>SET COURSE</button>
+<div class="s">Cruise speed 1 ly/h · flat Fibonacci spiral</div></div>
+<div id="log" hidden></div>
+<datalist id="names"></datalist></div>
+<button class="dock" id="dockL" title="Tuck away the target list">‹</button><button class="dock" id="dockR" title="Tuck away the info panels">›</button>
+<div id="tools"><button id="v3" class="on">3D</button><button id="v2">2D</button></div>
+<div id="hint">LEFT CLICK SELECT · LEFT DRAG PAN<br>RIGHT DRAG ORBIT 360° · WASD/QE FLY WHILE HOLDING · SCROLL ZOOM</div>
+</div>
+
+<div id="libApp" hidden>
+<div id="lside"><h1>SHIP LIBRARY</h1><input id="lq" placeholder="search archive..." autocomplete="off"><div id="llist"></div></div>
+<div id="lib">
+<div id="bar"><span id="crumbs"></span><span><a href="#" data-home>‹ HOME</a> · <a href="#" data-go="_home">ARCHIVE HOME</a> · <a href="#" data-nav="" id="toNav">NAV COMPUTER</a></span></div>
+<div id="page"></div>
+</div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/library.js"></script>
+<script src="js/home.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
